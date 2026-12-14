@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP Precalculus — 12 Parent Functions &amp; Inverse Pairs (24x24 in Poster)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --paper-tint: #FAFBFD;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --ink-light: #6B7280;
+      --line: #1F2937;
+      --line-soft: #CBD5E1;
+
+      --accent-blue: #1D4ED8;
+      --accent-blue-soft: #EFF6FF;
+      --accent-coral: #DC2626;
+      --accent-coral-soft: #FEF2F2;
+      --accent-teal: #0F766E;
+      --accent-teal-soft: #F0FDFA;
+      --accent-amber: #B45309;
+      --accent-amber-soft: #FFFBEB;
+      --accent-violet: #6D28D9;
+      --accent-violet-soft: #F5F3FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #E5E7EB;
+      color: var(--ink);
+      font-family: "Canva Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* 24in x 24in square artboard scaled cleanly for screen preview while preserving exact proportions */
+    .poster-frame {
+      width: 1440px;
+      height: 1440px;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      border: 4px solid var(--ink);
+      padding: 46px 52px 42px 52px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 22px;
+    }
+
+    /* Subtle hand-drawn grid/dot registration marks & tape flourishes */
+    .corner-crop {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: #9CA3AF;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner-crop.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .corner-crop.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .corner-crop.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .corner-crop.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+    /* HEADER: Aligned Top & Left, LARGE FONT (scaled 24x24 poster title = 150px) */
+    .poster-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 24px;
+      border-bottom: 4px solid var(--ink);
+      padding-bottom: 14px;
+    }
+
+    .title-block {
+      text-align: left;
+    }
+
+    .poster-title {
+      font-family: "Canva Sans", "Plus Jakarta Sans", sans-serif;
+      font-size: 150px;
+      line-height: 0.9;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      text-align: left;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Hand-drawn underline accent beneath title */
+    .title-underline {
+      display: block;
+      width: 100%;
+      height: 14px;
+      margin-top: 6px;
+    }
+
+    .poster-subtitle {
+      margin-top: 6px;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .poster-subtitle span.badge {
+      display: inline-block;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 2px solid var(--accent-blue);
+      border-radius: 999px;
+      padding: 2px 14px;
+      font-size: 20px;
+      font-weight: 800;
+      margin-right: 10px;
+      vertical-align: middle;
+      transform: rotate(-1.2deg);
+    }
+
+    /* Top-right quick rule pill box */
+    .header-rule-card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px 18px;
+      width: 310px;
+      box-shadow: 5px 5px 0px var(--ink);
+      transform: rotate(1deg);
+    }
+
+    .hand-tag {
+      font-family: "Caveat", cursive;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent-coral);
+      line-height: 1;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .header-rule-card p {
+      font-size: 18px;
+      line-height: 1.32;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .header-rule-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      background: #F3F4F6;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #D1D5DB;
+      font-weight: 700;
+    }
+
+    /* MAIN BODY: 6 Inverse Pair Cards in a 3x2 grid */
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .pair-card {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px 16px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    /* Subtle hand-drawn corner tape strip */
+    .tape {
+      position: absolute;
+      top: -9px;
+      left: 24px;
+      width: 68px;
+      height: 18px;
+      background: rgba(254, 240, 138, 0.9);
+      border: 1.5px solid #D97706;
+      transform: rotate(-2deg);
+      border-radius: 2px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed #CBD5E1;
+    }
+
+    .pair-label {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .domain-pill {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 2px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .theme-blue .domain-pill { color: var(--accent-blue); background: var(--accent-blue-soft); }
+    .theme-coral .domain-pill { color: var(--accent-coral); background: var(--accent-coral-soft); }
+    .theme-teal .domain-pill { color: var(--accent-teal); background: var(--accent-teal-soft); }
+    .theme-amber .domain-pill { color: var(--accent-amber); background: var(--accent-amber-soft); }
+    .theme-violet .domain-pill { color: var(--accent-violet); background: var(--accent-violet-soft); }
+
+    .functions-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .fn-box {
+      background: var(--paper-tint);
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fn-box.inv {
+      background: #FFFFFF;
+      border-style: dashed;
+      border-color: #94A3B8;
+    }
+
+    .fn-eq {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .fn-eq .sub-role {
+      display: block;
+      font-family: "Caveat", cursive;
+      font-size: 21px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .theme-blue .sub-role { color: var(--accent-blue); }
+    .theme-coral .sub-role { color: var(--accent-coral); }
+    .theme-teal .sub-role { color: var(--accent-teal); }
+    .theme-amber .sub-role { color: var(--accent-amber); }
+    .theme-violet .sub-role { color: var(--accent-violet); }
+
+    .desmos-graph {
+      width: 100%;
+      height: 118px;
+      margin: 6px 0;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .fn-meta {
+      font-size: 15px;
+      line-height: 1.28;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .fn-meta strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .card-footer-note {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1.5px solid #E5E7EB;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-footer-note .hand-note {
+      font-family: "Caveat", cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* BOTTOM BAR: AP Exam Tips + QR Codes */
+    .poster-footer {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      border-top: 4px solid var(--ink);
+      padding-top: 14px;
+      align-items: center;
+    }
+
+    .ap-checklist {
+      background: var(--paper-tint);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 18px;
+    }
+
+    .ap-checklist h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ap-checklist ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .ap-checklist li::before {
+      content: "✓ ";
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
+
+    .qr-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .qr-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .qr-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px;
+      background: #FFFFFF;
+    }
+
+    .qr-text .qr-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .qr-text .qr-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    .qr-text .qr-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent-blue);
+      margin-top: 4px;
+      display: block;
+      word-break: break-all;
+    }
+
+    /* Helper caption outside the 24x24 poster */
+    .helper-bar {
+      max-width: 1440px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 2px solid #374151;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #1F2937;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .helper-bar {
+        display: none;
+      }
+      .poster-frame {
+        box-shadow: none;
+        width: 24in;
+        height: 24in;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="poster-frame" aria-label="AP Precalculus 24x24 Classroom Infographic Poster">
+    <div class="corner-crop tl"></div>
+    <div class="corner-crop tr"></div>
+    <div class="corner-crop bl"></div>
+    <div class="corner-crop br"></div>
+
+    <!-- HEADER: Aligned Top & Left, 150px Title -->
+    <header class="poster-header">
+      <div class="title-block">
+        <h1 class="poster-title">Parent Pairs</h1>
+        <svg class="title-underline" viewBox="0 0 680 16" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4,10 C150,3 310,15 490,6 C560,3 625,11 676,7" fill="none" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round" />
+          <path d="M18,14 C210,10 430,15 660,11" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 6" />
+        </svg>
+        <p class="poster-subtitle">
+          <span class="badge">HDV AP PRECALCULUS</span>
+          12 Parent Functions &amp; Inverse Pairs — Desmos Visual Reference
+        </p>
+      </div>
+
+      <aside class="header-rule-card">
+        <span class="hand-tag">AP Exam Golden Rule!</span>
+        <p>
+          If <code>f(a) = b</code>, then <code>f⁻¹(b) = a</code>.<br />
+          Graphs of <code>f</code> and <code>f⁻¹</code> reflect across <code>y = x</code> (restrict domain to keep <code>f⁻¹</code> a function!).
+        </p>
+      </aside>
+    </header>
+
+    <!-- MAIN 3x2 GRID: 6 PAIRS = 12 PARENT FUNCTIONS -->
+    <section class="pairs-grid">
+
+      <!-- PAIR 1: Linear & Identity-Style Linear Inverse -->
+      <article class="pair-card theme-blue">
+        <div class="tape"></div>
+        <div class="card-top">
+          <span class="pair-label">Pair 1: Linear &amp; Linear Inverse</span>
+          <span class="domain-pill">Domain: (−∞, ∞)</span>
+        </div>
+        <div class="functions-split">
+          <!-- f(x) = 2x + 1 -->
+          <div class="fn-box">
+            <div class="fn-eq">f(x) = 2x + 1<span class="sub-role">Original Line</span></div>
+            <svg class="desmos-graph" viewBox="-6 -6 12 12" aria-label="Desmos graph of f(x) = 2x + 1">
+              <!-- grid -->
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-6" y1="-4" x2="6" y2="-4"/><line x1="-6" y1="-2" x2="6" y2="-2"/><line x1="-6" y1="2" x2="6" y2="2"/><line x1="-6" y1="4" x2="6" y2="4"/>
+                <line x1="-4" y1="-6" x2="-4" y2="6"/><line x1="-2" y1="-6" x2="-2" y2="6"/><line x1="2" y1="-6" x2="2" y2="6"/><line x1="4" y1="-6" x2="4" y2="6"/>
+              </g>
+              <!-- axes -->
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-6" x2="0" y2="6" stroke="#374151" stroke-width="0.18"/>
+              <!-- y = x dashed mirror -->
+              <line x1="-6" y1="6" x2="6" y2="-6" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.35 0.25"/>
+              <!-- f(x) = 2x + 1 (in SVG y is inverted: svgY = -y) -->
+              <line x1="-3.5" y1="6" x2="2.5" y2="-6" stroke="#1D4ED8" stroke-width="0.32" stroke-linecap="round"/>
+              <circle cx="0" cy="-1" r="0.28" fill="#1D4ED8"/>
+              <circle cx="1" cy="-3" r="0.28" fill="#1D4ED8"/>
+            </svg>
+            <div class="fn-meta"><strong>Slope:</strong> 2 · <strong>Int:</strong> (0, 1)<br /><strong>Range:</strong> (−∞, ∞)</div>
+          </div>
+
+          <!-- f^-1(x) = (x - 1)/2 -->
+          <div class="fn-box inv">
+            <div class="fn-eq">f⁻¹(x) = ½(x − 1)<span class="sub-role">Inverse Line</span></div>
+            <svg class="desmos-graph" viewBox="-6 -6 12 12" aria-label="Desmos graph of inverse linear function">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-6" y1="-4" x2="6" y2="-4"/><line x1="-6" y1="-2" x2="6" y2="-2"/><line x1="-6" y1="2" x2="6" y2="2"/><line x1="-6" y1="4" x2="6" y2="4"/>
+                <line x1="-4" y1="-6" x2="-4" y2="6"/><line x1="-2" y1="-6" x2="-2" y2="6"/><line x1="2" y1="-6" x2="2" y2="6"/><line x1="4" y1="-6" x2="4" y2="6"/>
+              </g>
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-6" x2="0" y2="6" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-6" y1="6" x2="6" y2="-6" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.35 0.25"/>
+              <!-- y = 0.5x - 0.5 -> svgY = -0.5x + 0.5 -->
+              <line x1="-6" y1="3.5" x2="6" y2="-2.5" stroke="#DC2626" stroke-width="0.32" stroke-linecap="round"/>
+              <circle cx="1" cy="0" r="0.28" fill="#DC2626"/>
+              <circle cx="3" cy="-1" r="0.28" fill="#DC2626"/>
+            </svg>
+            <div class="fn-meta"><strong>Slope:</strong> ½ · <strong>Swapped:</strong> (1, 0)<br /><strong>Range:</strong> (−∞, ∞)</div>
+          </div>
+        </div>
+        <div class="card-footer-note">
+          <span>Check: f(f⁻¹(x)) = x &amp; f⁻¹(f(x)) = x</span>
+          <span class="hand-note">1-to-1 everywhere!</span>
+        </div>
+      </article>
+
+      <!-- PAIR 2: Quadratic & Square Root -->
+      <article class="pair-card theme-coral">
+        <div class="tape"></div>
+        <div class="card-top">
+          <span class="pair-label">Pair 2: Quadratic &amp; Square Root</span>
+          <span class="domain-pill">Restrict x ≥ 0</span>
+        </div>
+        <div class="functions-split">
+          <!-- f(x) = x^2 for x >= 0 -->
+          <div class="fn-box">
+            <div class="fn-eq">f(x) = x², x ≥ 0<span class="sub-role">Right Half-Parabola</span></div>
+            <svg class="desmos-graph" viewBox="-5 -5 10 10" aria-label="Desmos graph of f(x) = x^2 on x >= 0">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-5" y1="-3" x2="5" y2="-3"/><line x1="-5" y1="-1" x2="5" y2="-1"/><line x1="-5" y1="1" x2="5" y2="1"/><line x1="-5" y1="3" x2="5" y2="3"/>
+                <line x1="-3" y1="-5" x2="-3" y2="5"/><line x1="-1" y1="-5" x2="-1" y2="5"/><line x1="1" y1="-5" x2="1" y2="5"/><line x1="3" y1="-5" x2="3" y2="5"/>
+              </g>
+              <line x1="-5" y1="0" x2="5" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-5" x2="0" y2="5" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-5" y1="5" x2="5" y2="-5" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.35 0.25"/>
+              <!-- left branch faded to show restriction -->
+              <path d="M -2.23,-5 Q -1.1,-1.2 0,0" fill="none" stroke="#93C5FD" stroke-width="0.22" stroke-dasharray="0.25 0.2"/>
+              <!-- right branch solid -->
+              <path d="M 0,0 Q 1.1,-1.2 2.23,-5" fill="none" stroke="#1D4ED8" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="0.28" fill="#1D4ED8"/>
+              <circle cx="2" cy="-4" r="0.28" fill="#1D4ED8"/>
+            </svg>
+            <div class="fn-meta"><strong>Vertex:</strong> (0, 0) · <strong>Pt:</strong> (2, 4)<br /><strong>Range:</strong> [0, ∞)</div>
+          </div>
+
+          <!-- f^-1(x) = sqrt(x) -->
+          <div class="fn-box inv">
+            <div class="fn-eq">f⁻¹(x) = √x, x ≥ 0<span class="sub-role">Square Root</span></div>
+            <svg class="desmos-graph" viewBox="-5 -5 10 10" aria-label="Desmos graph of f^-1(x) = sqrt(x)">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-5" y1="-3" x2="5" y2="-3"/><line x1="-5" y1="-1" x2="5" y2="-1"/><line x1="-5" y1="1" x2="5" y2="1"/><line x1="-5" y1="3" x2="5" y2="3"/>
+                <line x1="-3" y1="-5" x2="-3" y2="5"/><line x1="-1" y1="-5" x2="-1" y2="5"/><line x1="1" y1="-5" x2="1" y2="5"/><line x1="3" y1="-5" x2="3" y2="5"/>
+              </g>
+              <line x1="-5" y1="0" x2="5" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-5" x2="0" y2="5" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-5" y1="5" x2="5" y2="-5" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.35 0.25"/>
+              <!-- y = sqrt(x) -> svgY = -sqrt(x) -->
+              <path d="M 0,0 Q 1.2,-1.1 5,-2.23" fill="none" stroke="#DC2626" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="0.28" fill="#DC2626"/>
+              <circle cx="4" cy="-2" r="0.28" fill="#DC2626"/>
+            </svg>
+            <div class="fn-meta"><strong>Start:</strong> (0, 0) · <strong>Pt:</strong> (4, 2)<br /><strong>Range:</strong> [0, ∞)</div>
+          </div>
+        </div>
+        <div class="card-footer-note">
+          <span>Without x ≥ 0, x² fails Horizontal Line Test</span>
+          <span class="hand-note">Watch domain!</span>
+        </div>
+      </article>
+
+      <!-- PAIR 3: Cubic & Cube Root -->
+      <article class="pair-card theme-teal">
+        <div class="tape"></div>
+        <div class="card-top">
+          <span class="pair-label">Pair 3: Cubic &amp; Cube Root</span>
+          <span class="domain-pill">All Real Numbers</span>
+        </div>
+        <div class="functions-split">
+          <!-- f(x) = x^3 -->
+          <div class="fn-box">
+            <div class="fn-eq">f(x) = x³<span class="sub-role">Cubic Function</span></div>
+            <svg class="desmos-graph" viewBox="-4 -4 8 8" aria-label="Desmos graph of f(x) = x^3">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/>
+                <line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/>
+              </g>
+              <line x1="-4" y1="0" x2="4" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-4" x2="0" y2="4" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-4" y1="4" x2="4" y2="-4" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <path d="M -1.58,4 C -0.9,1.2 -0.4,0.2 0,0 C 0.4,-0.2 0.9,-1.2 1.58,-4" fill="none" stroke="#0F766E" stroke-width="0.32" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="0.25" fill="#0F766E"/>
+              <circle cx="1" cy="-1" r="0.25" fill="#0F766E"/>
+              <circle cx="-1" cy="1" r="0.25" fill="#0F766E"/>
+            </svg>
+            <div class="fn-meta"><strong>Odd sym:</strong> (−x, −y) · <strong>Pt:</strong> (1, 1)<br /><strong>Concave:</strong> down then up</div>
+          </div>
+
+          <!-- f^-1(x) = cbrt(x) -->
+          <div class="fn-box inv">
+            <div class="fn-eq">f⁻¹(x) = ³√x<span class="sub-role">Cube Root</span></div>
+            <svg class="desmos-graph" viewBox="-4 -4 8 8" aria-label="Desmos graph of f^-1(x) = cbrt(x)">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/>
+                <line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/>
+              </g>
+              <line x1="-4" y1="0" x2="4" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-4" x2="0" y2="4" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-4" y1="4" x2="4" y2="-4" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <path d="M -4,1.58 C -1.2,0.9 -0.2,0.4 0,0 C 0.2,-0.4 1.2,-0.9 4,-1.58" fill="none" stroke="#DC2626" stroke-width="0.32" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="0.25" fill="#DC2626"/>
+              <circle cx="1" cy="-1" r="0.25" fill="#DC2626"/>
+              <circle cx="-1" cy="1" r="0.25" fill="#DC2626"/>
+            </svg>
+            <div class="fn-meta"><strong>Odd sym:</strong> (−x, −y) · <strong>Pt:</strong> (1, 1)<br /><strong>Range:</strong> (−∞, ∞)</div>
+          </div>
+        </div>
+        <div class="card-footer-note">
+          <span>No domain restriction needed!</span>
+          <span class="hand-note">Strictly increasing</span>
+        </div>
+      </article>
+
+      <!-- PAIR 4: Exponential & Logarithmic -->
+      <article class="pair-card theme-amber">
+        <div class="tape"></div>
+        <div class="card-top">
+          <span class="pair-label">Pair 4: Exponential &amp; Logarithmic</span>
+          <span class="domain-pill">Base b &gt; 1 (e.g., e)</span>
+        </div>
+        <div class="functions-split">
+          <!-- f(x) = e^x -->
+          <div class="fn-box">
+            <div class="fn-eq">f(x) = eˣ<span class="sub-role">Exponential Growth</span></div>
+            <svg class="desmos-graph" viewBox="-5 -5 10 10" aria-label="Desmos graph of f(x) = e^x">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-5" y1="-3" x2="5" y2="-3"/><line x1="-5" y1="-1" x2="5" y2="-1"/><line x1="-5" y1="1" x2="5" y2="1"/><line x1="-5" y1="3" x2="5" y2="3"/>
+                <line x1="-3" y1="-5" x2="-3" y2="5"/><line x1="-1" y1="-5" x2="-1" y2="5"/><line x1="1" y1="-5" x2="1" y2="5"/><line x1="3" y1="-5" x2="3" y2="5"/>
+              </g>
+              <line x1="-5" y1="0" x2="5" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-5" x2="0" y2="5" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-5" y1="5" x2="5" y2="-5" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <!-- y = e^x up to 5 -> x = ln(5) ≈ 1.61 -->
+              <path d="M -5,-0.03 C -2,-0.14 0,-1 1.61,-5" fill="none" stroke="#B45309" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="0" cy="-1" r="0.28" fill="#B45309"/>
+              <circle cx="1" cy="-2.72" r="0.28" fill="#B45309"/>
+            </svg>
+            <div class="fn-meta"><strong>HA:</strong> y = 0 · <strong>Pt:</strong> (0, 1)<br /><strong>Dom:</strong> (−∞,∞) · <strong>Rng:</strong> (0,∞)</div>
+          </div>
+
+          <!-- f^-1(x) = ln(x) -->
+          <div class="fn-box inv">
+            <div class="fn-eq">f⁻¹(x) = ln(x)<span class="sub-role">Natural Log</span></div>
+            <svg class="desmos-graph" viewBox="-5 -5 10 10" aria-label="Desmos graph of f^-1(x) = ln(x)">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-5" y1="-3" x2="5" y2="-3"/><line x1="-5" y1="-1" x2="5" y2="-1"/><line x1="-5" y1="1" x2="5" y2="1"/><line x1="-5" y1="3" x2="5" y2="3"/>
+                <line x1="-3" y1="-5" x2="-3" y2="5"/><line x1="-1" y1="-5" x2="-1" y2="5"/><line x1="1" y1="-5" x2="1" y2="5"/><line x1="3" y1="-5" x2="3" y2="5"/>
+              </g>
+              <line x1="-5" y1="0" x2="5" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-5" x2="0" y2="5" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-5" y1="5" x2="5" y2="-5" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <!-- y = ln(x) from x=0.007 (y=-5) to x=5 (y=1.61) -->
+              <path d="M 0.01,5 C 0.14,2 1,0 5,-1.61" fill="none" stroke="#DC2626" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="1" cy="0" r="0.28" fill="#DC2626"/>
+              <circle cx="2.72" cy="-1" r="0.28" fill="#DC2626"/>
+            </svg>
+            <div class="fn-meta"><strong>VA:</strong> x = 0 · <strong>Pt:</strong> (1, 0)<br /><strong>Dom:</strong> (0,∞) · <strong>Rng:</strong> (−∞,∞)</div>
+          </div>
+        </div>
+        <div class="card-footer-note">
+          <span>Asymptotes swap: HA y = 0 ↔ VA x = 0</span>
+          <span class="hand-note">ln(eˣ) = x</span>
+        </div>
+      </article>
+
+      <!-- PAIR 5: Sine & Inverse Sine (Arcsin) -->
+      <article class="pair-card theme-violet">
+        <div class="tape"></div>
+        <div class="card-top">
+          <span class="pair-label">Pair 5: Sine &amp; Arcsine</span>
+          <span class="domain-pill">Restrict [−π/2, π/2]</span>
+        </div>
+        <div class="functions-split">
+          <!-- f(x) = sin(x) on [-pi/2, pi/2] -->
+          <div class="fn-box">
+            <div class="fn-eq">f(x) = sin(x)<span class="sub-role">Restricted Sine</span></div>
+            <svg class="desmos-graph" viewBox="-4 -4 8 8" aria-label="Desmos graph of f(x) = sin(x) restricted">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/>
+                <line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/>
+              </g>
+              <line x1="-4" y1="0" x2="4" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-4" x2="0" y2="4" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-4" y1="4" x2="4" y2="-4" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <!-- outside [-pi/2, pi/2] light -->
+              <path d="M -3.14,0 C -2.35,1 -1.57,1 -1.57,1" fill="none" stroke="#C4B5FD" stroke-width="0.2" stroke-dasharray="0.22 0.2"/>
+              <path d="M 1.57,-1 C 2.35,-1 3.14,0 3.14,0" fill="none" stroke="#C4B5FD" stroke-width="0.2" stroke-dasharray="0.22 0.2"/>
+              <!-- active [-1.57, 1.57] -> y in [-1, 1] -->
+              <path d="M -1.57,1 C -0.78,0.7 0.78,-0.7 1.57,-1" fill="none" stroke="#6D28D9" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="0.25" fill="#6D28D9"/>
+              <circle cx="1.57" cy="-1" r="0.25" fill="#6D28D9"/>
+            </svg>
+            <div class="fn-meta"><strong>Dom:</strong> [−π/2, π/2]<br /><strong>Range:</strong> [−1, 1]</div>
+          </div>
+
+          <!-- f^-1(x) = arcsin(x) -->
+          <div class="fn-box inv">
+            <div class="fn-eq">f⁻¹(x) = arcsin(x)<span class="sub-role">Inverse Sine</span></div>
+            <svg class="desmos-graph" viewBox="-4 -4 8 8" aria-label="Desmos graph of f^-1(x) = arcsin(x)">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/>
+                <line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/>
+              </g>
+              <line x1="-4" y1="0" x2="4" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-4" x2="0" y2="4" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-4" y1="4" x2="4" y2="-4" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <!-- x in [-1, 1], y in [-1.57, 1.57] -->
+              <path d="M -1,1.57 C -0.7,0.78 0.7,-0.78 1,-1.57" fill="none" stroke="#DC2626" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="0.25" fill="#DC2626"/>
+              <circle cx="1" cy="-1.57" r="0.25" fill="#DC2626"/>
+            </svg>
+            <div class="fn-meta"><strong>Dom:</strong> [−1, 1]<br /><strong>Range:</strong> [−π/2, π/2]</div>
+          </div>
+        </div>
+        <div class="card-footer-note">
+          <span>arcsin(sin θ) = θ on [−π/2, π/2]</span>
+          <span class="hand-note">Quadrants I &amp; IV</span>
+        </div>
+      </article>
+
+      <!-- PAIR 6: Cosine & Inverse Cosine (Arccos) -->
+      <article class="pair-card theme-blue">
+        <div class="tape"></div>
+        <div class="card-top">
+          <span class="pair-label">Pair 6: Cosine &amp; Arccosine</span>
+          <span class="domain-pill">Restrict [0, π]</span>
+        </div>
+        <div class="functions-split">
+          <!-- f(x) = cos(x) on [0, pi] -->
+          <div class="fn-box">
+            <div class="fn-eq">f(x) = cos(x)<span class="sub-role">Restricted Cosine</span></div>
+            <svg class="desmos-graph" viewBox="-4 -4 8 8" aria-label="Desmos graph of f(x) = cos(x) restricted">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/>
+                <line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/>
+              </g>
+              <line x1="-4" y1="0" x2="4" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-4" x2="0" y2="4" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-4" y1="4" x2="4" y2="-4" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <!-- outside [0, pi] light -->
+              <path d="M -3.14,1 C -1.57,0 0,-1 0,-1" fill="none" stroke="#93C5FD" stroke-width="0.2" stroke-dasharray="0.22 0.2"/>
+              <!-- active [0, 3.14] -> y from 1 to -1 -->
+              <path d="M 0,-1 C 1.05,-0.7 2.09,0.7 3.14,1" fill="none" stroke="#1D4ED8" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="0" cy="-1" r="0.25" fill="#1D4ED8"/>
+              <circle cx="1.57" cy="0" r="0.25" fill="#1D4ED8"/>
+              <circle cx="3.14" cy="1" r="0.25" fill="#1D4ED8"/>
+            </svg>
+            <div class="fn-meta"><strong>Dom:</strong> [0, π]<br /><strong>Range:</strong> [−1, 1]</div>
+          </div>
+
+          <!-- f^-1(x) = arccos(x) -->
+          <div class="fn-box inv">
+            <div class="fn-eq">f⁻¹(x) = arccos(x)<span class="sub-role">Inverse Cosine</span></div>
+            <svg class="desmos-graph" viewBox="-4 -4 8 8" aria-label="Desmos graph of f^-1(x) = arccos(x)">
+              <g stroke="#E5E7EB" stroke-width="0.12">
+                <line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/>
+                <line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/>
+              </g>
+              <line x1="-4" y1="0" x2="4" y2="0" stroke="#374151" stroke-width="0.18"/>
+              <line x1="0" y1="-4" x2="0" y2="4" stroke="#374151" stroke-width="0.18"/>
+              <line x1="-4" y1="4" x2="4" y2="-4" stroke="#9CA3AF" stroke-width="0.14" stroke-dasharray="0.3 0.22"/>
+              <!-- x in [-1, 1], y from pi (3.14) down to 0 -->
+              <path d="M -1,3.14 C -0.5,2.09 0.5,1.05 1,0" fill="none" stroke="#DC2626" stroke-width="0.34" stroke-linecap="round"/>
+              <circle cx="-1" cy="3.14" r="0.25" fill="#DC2626"/>
+              <circle cx="0" cy="1.57" r="0.25" fill="#DC2626"/>
+              <circle cx="1" cy="0" r="0.25" fill="#DC2626"/>
+            </svg>
+            <div class="fn-meta"><strong>Dom:</strong> [−1, 1]<br /><strong>Range:</strong> [0, π]</div>
+          </div>
+        </div>
+        <div class="card-footer-note">
+          <span>arccos(cos θ) = θ on [0, π]</span>
+          <span class="hand-note">Quadrants I &amp; II</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- FOOTER: AP PRECALCULUS EXAM CHECKLIST + QR CODES -->
+    <footer class="poster-footer">
+      <div class="ap-checklist">
+        <h2>AP Precalculus Test-Day Checklist (12 Functions Covered)</h2>
+        <ul>
+          <li><strong>Verify Inverses:</strong> Show f(g(x)) = x AND g(f(x)) = x.</li>
+          <li><strong>Coordinate Swap:</strong> (a, b) on f ↔ (b, a) on f⁻¹.</li>
+          <li><strong>Restrict Carefully:</strong> Keep intervals monotonic for f⁻¹.</li>
+          <li><strong>Trig Output Ranges:</strong> arcsin ∈ [−π/2, π/2], arccos ∈ [0, π].</li>
+        </ul>
+      </div>
+
+      <div class="qr-row">
+        <!-- QR 1: Interactive Desmos Graph -->
+        <div class="qr-card">
+          <svg class="qr-box" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="QR code for Desmos Parent Functions Graph">
+            <rect width="21" height="21" fill="#FFFFFF"/>
+            <!-- Finder TL -->
+            <path fill="#111827" d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z"/>
+            <!-- Finder TR -->
+            <path fill="#111827" d="M13,1h7v7h-7z M14,2v5h5v-5z M15,3h3v3h-3z"/>
+            <!-- Finder BL -->
+            <path fill="#111827" d="M1,13h7v7h-7z M2,14v5h5v-5z M3,15h3v3h-3z"/>
+            <!-- Data pattern -->
+            <path fill="#111827" d="M9,2h1v1h-1z M11,4h1v2h-1z M9,6h2v1h-2z M2,9h2v1h-2z M5,10h2v1h-2z M9,9h3v2h-3z M13,9h2v1h-2z M17,9h3v2h-3z M10,12h2v2h-2z M14,12h3v1h-3z M18,13h2v2h-2z M9,15h2v2h-2z M12,15h2v1h-2z M15,16h3v2h-3z M11,18h3v2h-3z M17,19h3v1h-3z"/>
+          </svg>
+          <div class="qr-text">
+            <div class="qr-title">Desmos Explorer</div>
+            <div class="qr-sub">Toggle f(x), f⁻¹(x), &amp; y = x live</div>
+            <span class="qr-url">desmos.com/calculator</span>
+          </div>
+        </div>
+
+        <!-- QR 2: AP Precalculus Review -->
+        <div class="qr-card">
+          <svg class="qr-box" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="QR code for AP Precalculus Inverse Functions Review">
+            <rect width="21" height="21" fill="#FFFFFF"/>
+            <!-- Finder TL -->
+            <path fill="#111827" d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z"/>
+            <!-- Finder TR -->
+            <path fill="#111827" d="M13,1h7v7h-7z M14,2v5h5v-5z M15,3h3v3h-3z"/>
+            <!-- Finder BL -->
+            <path fill="#111827" d="M1,13h7v7h-7z M2,14v5h5v-5z M3,15h3v3h-3z"/>
+            <!-- Data pattern -->
+            <path fill="#111827" d="M10,1h2v2h-2z M9,4h2v1h-2z M11,7h1v2h-1z M1,10h3v2h-3z M6,9h2v2h-2z M9,11h3v1h-3z M14,10h2v2h-2z M18,10h2v2h-2z M9,14h2v2h-2z M12,13h3v2h-3z M16,14h2v3h-2z M19,15h1v3h-1z M10,17h2v3h-2z M13,18h3v2h-3z M18,19h2v1h-2z"/>
+          </svg>
+          <div class="qr-text">
+            <div class="qr-title">AP Practice &amp; Vid</div>
+            <div class="qr-sub">Unit 1 &amp; 3 inverse FRQ walk-throughs</div>
+            <span class="qr-url">apclassroom.collegeboard.org</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="helper-bar">
+    <strong>Canva &amp; Printing Tip:</strong> This layout is proportioned as a <strong>24×24 in</strong> square white-background poster with a top-left title set at <strong>150px</strong> in <strong>Canva Sans</strong>, hand-sketched accents/tape/underlines, Desmos-style coordinate graphs for all <strong>12 parent functions across 6 inverse pairs</strong>, and QR code blocks. Open this file in a browser, print/save or screenshot as needed, and export in Canva as <strong>PDF Print (CMYK)</strong> for your assignment upload.
+  </div>
+</body>
+</html>
