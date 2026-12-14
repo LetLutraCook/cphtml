@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clipboard HTML to Body</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased">
+  <main class="max-w-xl mx-auto px-5 py-14 space-y-5">
+    <h1 class="text-xl font-semibold tracking-tight">Clipboard HTML to Body</h1>
+    <p class="text-sm text-neutral-600 dark:text-neutral-400">
+      Copy HTML to your clipboard and select the button below to replace this page body with it.
+    </p>
+
+    <div>
+      <button
+        id="pasteBtn"
+        type="button"
+        class="px-4 py-2 text-sm font-medium rounded-md border border-neutral-300 dark:border-neutral-700 bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 hover:opacity-90 disabled:opacity-50"
+      >
+        Paste HTML from clipboard
+      </button>
+    </div>
+
+    <p id="statusText" role="status" aria-live="polite" class="text-sm text-neutral-600 dark:text-neutral-400"></p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const initialBodyHTML = document.body.innerHTML;
+      const initialBodyClassName = document.body.className;
+
+      /**
+       * Escapes plain text so it can be inserted safely as HTML.
+       * @param {string} text
+       * @returns {string}
+       */
+      function escapeHTML(text) {
+        const span = document.createElement('span');
+        span.textContent = text;
+        return span.innerHTML;
+      }
+
+      /**
+       * Converts plain text into escaped HTML paragraphs.
+       * @param {string} plainText
+       * @returns {string}
+       */
+      function plainTextToParagraphs(plainText) {
+        const blocks = plainText
+          .replace(/\r\n/g, '\n')
+          .split(/\n{2,}/)
+          .map((block) => block.trim())
+          .filter(Boolean);
+
+        if (blocks.length === 0) {
+          return '';
+        }
+
+        return blocks
+          .map((block) => `<p>${escapeHTML(block).replace(/\n/g, '<br />')}</p>`)
+          .join('\n');
+      }
+
+      /**
+       * Updates the plain status message when viewing the initial page.
+       * @param {string} message
+       */
+      function setStatus(message) {
+        const statusEl = document.getElementById('statusText');
+        if (statusEl) {
+          statusEl.textContent = message;
+        }
+      }
+
+      /**
+       * Restores the original page body and re-attaches controls.
+       * @param {string} [statusMessage]
+       */
+      function restorePage(statusMessage) {
+        document.body.className = initialBodyClassName;
+        document.body.innerHTML = initialBodyHTML;
+        bindEvents();
+        if (statusMessage) {
+          setStatus(statusMessage);
+        }
+      }
+
+      /**
+       * Renders a compact floating bar with actions to restore the page or paste again.
+       * @param {string} noticeText
+       */
+      function renderFloatingBar(noticeText) {
+        const existing = document.getElementById('clipboard-body-bar');
+        if (existing) {
+          existing.remove();
+        }
+
+        const bar = document.createElement('div');
+        bar.id = 'clipboard-body-bar';
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', 'Clipboard page controls');
+        bar.style.cssText = [
+          'position: fixed',
+          'bottom: 12px',
+          'right: 12px',
+          'z-index: 2147483647',
+          'display: flex',
+          'flex-wrap: wrap',
+          'align-items: center',
+          'gap: 8px',
+          'padding: 8px 10px',
+          'border-radius: 6px',
+          'border: 1px solid rgba(120, 120, 120, 0.45)',
+          'background: rgba(24, 24, 27, 0.92)',
+          'color: #f4f4f5',
+          'font-family: Inter, system-ui, -apple-system, sans-serif',
+          'font-size: 12px',
+          'line-height: 1.3',
+        ].join(';');
+
+        if (noticeText) {
+          const note = document.createElement('span');
+          note.textContent = noticeText;
+          note.style.marginRight = '4px';
+          bar.appendChild(note);
+        }
+
+        const pasteAgainBtn = document.createElement('button');
+        pasteAgainBtn.type = 'button';
+        pasteAgainBtn.textContent = 'Paste again';
+        pasteAgainBtn.style.cssText = [
+          'padding: 4px 8px',
+          'border-radius: 4px',
+          'border: 1px solid rgba(255, 255, 255, 0.25)',
+          'background: transparent',
+          'color: inherit',
+          'font: inherit',
+          'cursor: pointer',
+        ].join(';');
+        pasteAgainBtn.addEventListener('click', handlePaste);
+
+        const restoreBtn = document.createElement('button');
+        restoreBtn.type = 'button';
+        restoreBtn.textContent = 'Restore page';
+        restoreBtn.style.cssText = [
+          'padding: 4px 8px',
+          'border-radius: 4px',
+          'border: 1px solid rgba(255, 255, 255, 0.25)',
+          'background: rgba(255, 255, 255, 0.12)',
+          'color: inherit',
+          'font: inherit',
+          'cursor: pointer',
+        ].join(';');
+        restoreBtn.addEventListener('click', () => restorePage());
+
+        bar.appendChild(pasteAgainBtn);
+        bar.appendChild(restoreBtn);
+        document.body.appendChild(bar);
+      }
+
+      /**
+       * Reads clipboard items and extracts HTML or plain-text fallback paragraphs.
+       * @param {ClipboardItem[]} items
+       * @returns {Promise<{ bodyHTML: string, usedFallback: boolean, notice: string }>}
+       */
+      async function readClipboardMarkup(items) {
+        if (!Array.isArray(items) || items.length === 0) {
+          return {
+            bodyHTML: '',
+            usedFallback: false,
+            notice: 'Clipboard is empty.',
+          };
+        }
+
+        for (const item of items) {
+          if (item.types && item.types.includes('text/html')) {
+            const blob = await item.getType('text/html');
+            const html = await blob.text();
+            if (html && html.trim().length > 0) {
+              return {
+                bodyHTML: html,
+                usedFallback: false,
+                notice: '',
+              };
+            }
+          }
+        }
+
+        for (const item of items) {
+          if (item.types && item.types.includes('text/plain')) {
+            const blob = await item.getType('text/plain');
+            const plain = await blob.text();
+            const paragraphs = plainTextToParagraphs(plain);
+            if (paragraphs) {
+              return {
+                bodyHTML: paragraphs,
+                usedFallback: true,
+                notice: 'No HTML on clipboard; rendered plain text as paragraphs.',
+              };
+            }
+          }
+        }
+
+        return {
+          bodyHTML: '',
+          usedFallback: false,
+          notice: 'Clipboard does not contain HTML or plain text.',
+        };
+      }
+
+      /**
+       * Handles reading the clipboard and replacing document.body.
+       */
+      async function handlePaste() {
+        if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+          setStatus('Clipboard read is not available in this browser or context.');
+          return;
+        }
+
+        const btn = document.getElementById('pasteBtn');
+        if (btn) {
+          btn.disabled = true;
+        }
+
+        try {
+          const items = await navigator.clipboard.read();
+          const result = await readClipboardMarkup(items);
+
+          if (!result.bodyHTML) {
+            setStatus(result.notice || 'No clipboard content found.');
+            return;
+          }
+
+          document.body.className = '';
+          document.body.innerHTML = result.bodyHTML;
+          renderFloatingBar(result.notice);
+        } catch (err) {
+          const name = err && err.name ? err.name : '';
+          if (name === 'NotAllowedError' || name === 'SecurityError') {
+            setStatus('Clipboard access was denied or blocked by the browser.');
+          } else {
+            setStatus('Could not read from the clipboard.');
+          }
+        } finally {
+          const latestBtn = document.getElementById('pasteBtn');
+          if (latestBtn) {
+            latestBtn.disabled = false;
+          }
+        }
+      }
+
+      function bindEvents() {
+        const btn = document.getElementById('pasteBtn');
+        if (btn) {
+          btn.addEventListener('click', handlePaste);
+        }
+      }
+
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
