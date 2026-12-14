@@ -25,7 +25,7 @@
   <main class="max-w-xl mx-auto px-5 py-14 space-y-5">
     <h1 class="text-xl font-semibold tracking-tight">Clipboard HTML to Body</h1>
     <p class="text-sm text-neutral-600 dark:text-neutral-400">
-      Copy HTML to your clipboard, then click the button or press Ctrl+V (Cmd+V) to replace this page body with it.
+      Copy HTML to your clipboard, then click the button or press Ctrl+V (Cmd+V) to replace the entire page with it.
     </p>
 
     <div>
@@ -34,7 +34,7 @@
         type="button"
         class="px-4 py-2 text-sm font-medium rounded-md border border-neutral-300 dark:border-neutral-700 bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 hover:opacity-90 disabled:opacity-50"
       >
-        Paste HTML from clipboard
+        Paste HTML
       </button>
     </div>
 
@@ -45,18 +45,8 @@
     (function () {
       'use strict';
 
-      const initialBodyHTML = document.body.innerHTML;
-      const initialBodyClassName = document.body.className;
-
-      // Stores the most recently read clipboard payload so the user can toggle formats if needed.
-      let lastClipboardData = {
-        plain: '',
-        html: '',
-        activeMode: 'plain',
-      };
-
       /**
-       * Checks whether a plain-text string looks like raw HTML markup.
+       * Checks whether a string contains HTML markup or a doctype declaration.
        * @param {string} text
        * @returns {boolean}
        */
@@ -72,7 +62,21 @@
       }
 
       /**
-       * Updates the plain status message when viewing the initial page.
+       * Escapes HTML special characters when rendering plain text without tags.
+       * @param {string} text
+       * @returns {string}
+       */
+      function escapeHTML(text) {
+        return text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * Updates the status message on the landing screen.
        * @param {string} message
        */
       function setStatus(message) {
@@ -83,124 +87,13 @@
       }
 
       /**
-       * Restores the original page body and re-attaches controls.
-       * @param {string} [statusMessage]
-       */
-      function restorePage(statusMessage) {
-        document.body.className = initialBodyClassName;
-        document.body.innerHTML = initialBodyHTML;
-        bindEvents();
-        if (statusMessage) {
-          setStatus(statusMessage);
-        }
-      }
-
-      /**
-       * Re-creates inline/external script elements inside a container so pasted HTML scripts execute.
-       * @param {HTMLElement} root
-       */
-      function activateScripts(root) {
-        const scripts = Array.from(root.querySelectorAll('script'));
-        for (const oldScript of scripts) {
-          const newScript = document.createElement('script');
-          for (const attr of Array.from(oldScript.attributes)) {
-            newScript.setAttribute(attr.name, attr.value);
-          }
-          newScript.textContent = oldScript.textContent;
-          oldScript.parentNode.replaceChild(newScript, oldScript);
-        }
-      }
-
-      /**
-       * Renders a compact floating bar with actions to paste again, switch format, or restore.
-       */
-      function renderFloatingBar() {
-        const existing = document.getElementById('clipboard-body-bar');
-        if (existing) {
-          existing.remove();
-        }
-
-        const bar = document.createElement('div');
-        bar.id = 'clipboard-body-bar';
-        bar.setAttribute('role', 'region');
-        bar.setAttribute('aria-label', 'Clipboard page controls');
-        bar.style.cssText = [
-          'position: fixed',
-          'bottom: 12px',
-          'right: 12px',
-          'z-index: 2147483647',
-          'display: flex',
-          'flex-wrap: wrap',
-          'align-items: center',
-          'gap: 8px',
-          'padding: 8px 10px',
-          'border-radius: 6px',
-          'border: 1px solid rgba(120, 120, 120, 0.45)',
-          'background: rgba(24, 24, 27, 0.92)',
-          'color: #f4f4f5',
-          'font-family: Inter, system-ui, -apple-system, sans-serif',
-          'font-size: 12px',
-          'line-height: 1.3',
-        ].join(';');
-
-        const buttonStyle = [
-          'padding: 4px 8px',
-          'border-radius: 4px',
-          'border: 1px solid rgba(255, 255, 255, 0.25)',
-          'background: transparent',
-          'color: inherit',
-          'font: inherit',
-          'cursor: pointer',
-        ].join(';');
-
-        // If both text/plain and text/html exist and differ, allow 1-click switching.
-        const hasBothFormats =
-          Boolean(lastClipboardData.plain.trim()) &&
-          Boolean(lastClipboardData.html.trim()) &&
-          lastClipboardData.plain.trim() !== lastClipboardData.html.trim();
-
-        if (hasBothFormats) {
-          const switchBtn = document.createElement('button');
-          switchBtn.type = 'button';
-          switchBtn.textContent =
-            lastClipboardData.activeMode === 'plain' ? 'Use rich HTML' : 'Use raw HTML';
-          switchBtn.style.cssText = buttonStyle;
-          switchBtn.addEventListener('click', () => {
-            const nextMode = lastClipboardData.activeMode === 'plain' ? 'html' : 'plain';
-            applyClipboardPayload(lastClipboardData.plain, lastClipboardData.html, nextMode);
-          });
-          bar.appendChild(switchBtn);
-        }
-
-        const pasteAgainBtn = document.createElement('button');
-        pasteAgainBtn.type = 'button';
-        pasteAgainBtn.textContent = 'Paste again';
-        pasteAgainBtn.style.cssText = buttonStyle;
-        pasteAgainBtn.addEventListener('click', handleButtonPaste);
-
-        const restoreBtn = document.createElement('button');
-        restoreBtn.type = 'button';
-        restoreBtn.textContent = 'Restore page';
-        restoreBtn.style.cssText = [
-          buttonStyle,
-          'background: rgba(255, 255, 255, 0.12)',
-        ].join(';');
-        restoreBtn.addEventListener('click', () => restorePage());
-
-        bar.appendChild(pasteAgainBtn);
-        bar.appendChild(restoreBtn);
-        document.body.appendChild(bar);
-      }
-
-      /**
-       * Selects the best markup string and injects it directly into document.body.
-       * Raw HTML source copied from editors/chat is prioritized over syntax-highlighted HTML wrappers.
+       * Replaces the entire document (head, body, styles, and scripts) via document.write(),
+       * leaving zero leftover importer markup, CSS, or event listeners.
        * @param {string} plainText
        * @param {string} richHTML
-       * @param {'auto'|'plain'|'html'} [forcedMode='auto']
        * @returns {boolean}
        */
-      function applyClipboardPayload(plainText, richHTML, forcedMode = 'auto') {
+      function replaceEntireDocument(plainText, richHTML) {
         const cleanPlain = (plainText || '').trim();
         const cleanHTML = (richHTML || '').trim();
 
@@ -209,32 +102,28 @@
           return false;
         }
 
-        let chosenMode = forcedMode;
-        if (chosenMode === 'auto') {
-          if (cleanPlain && looksLikeHTMLMarkup(cleanPlain)) {
-            // Copied HTML source code (e.g., from an editor, LLM, or text file)
-            chosenMode = 'plain';
-          } else if (cleanHTML) {
-            // Copied rendered rich content (e.g., from a webpage or document)
-            chosenMode = 'html';
-          } else {
-            // Plain text without tagsâstill inject directly as HTML per user request
-            chosenMode = 'plain';
-          }
+        let finalDocumentSource = '';
+
+        if (cleanPlain && looksLikeHTMLMarkup(cleanPlain)) {
+          // Raw HTML document or fragment copied from an editor or chat
+          finalDocumentSource = plainText;
+        } else if (cleanHTML) {
+          // Rich HTML copied from a rendered webpage or document
+          finalDocumentSource = richHTML;
+        } else {
+          // Plain text without HTML tags wrapped in a minimal clean document
+          finalDocumentSource =
+            '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head><body><pre style="white-space:pre-wrap;font-family:inherit;margin:16px;">' +
+            escapeHTML(plainText) +
+            '</pre></body></html>';
         }
 
-        const markupToRender = chosenMode === 'plain' ? plainText : richHTML;
+        document.removeEventListener('paste', handleDocumentPaste);
 
-        lastClipboardData = {
-          plain: plainText || '',
-          html: richHTML || '',
-          activeMode: chosenMode,
-        };
-
-        document.body.className = '';
-        document.body.innerHTML = markupToRender;
-        activateScripts(document.body);
-        renderFloatingBar();
+        // Overwrite the entire active document from scratch so no original CSS, JS, or DOM remains
+        document.open('text/html', 'replace');
+        document.write(finalDocumentSource);
+        document.close();
         return true;
       }
 
@@ -298,7 +187,7 @@
             return;
           }
 
-          applyClipboardPayload(plain, html, 'auto');
+          replaceEntireDocument(plain, html);
         } catch (err) {
           const name = err && err.name ? err.name : '';
           if (name === 'NotAllowedError' || name === 'SecurityError') {
@@ -319,18 +208,6 @@
        * @param {ClipboardEvent} event
        */
       function handleDocumentPaste(event) {
-        const target = event.target;
-        const isEditable =
-          target &&
-          (target.tagName === 'INPUT' ||
-            target.tagName === 'TEXTAREA' ||
-            target.isContentEditable);
-
-        // Do not hijack pasting inside inputs if the pasted HTML itself contains form fields.
-        if (isEditable) {
-          return;
-        }
-
         const clipboardData = event.clipboardData || window.clipboardData;
         if (!clipboardData) {
           return;
@@ -339,18 +216,14 @@
         event.preventDefault();
         const plain = clipboardData.getData('text/plain') || '';
         const html = clipboardData.getData('text/html') || '';
-        applyClipboardPayload(plain, html, 'auto');
+        replaceEntireDocument(plain, html);
       }
 
-      function bindEvents() {
-        const btn = document.getElementById('pasteBtn');
-        if (btn) {
-          btn.addEventListener('click', handleButtonPaste);
-        }
+      const btn = document.getElementById('pasteBtn');
+      if (btn) {
+        btn.addEventListener('click', handleButtonPaste);
       }
-
       document.addEventListener('paste', handleDocumentPaste);
-      bindEvents();
     })();
   </script>
 </body>
